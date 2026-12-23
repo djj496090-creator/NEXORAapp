@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#080d18">
+<title>Nova Rewards — Earn Credits</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<style>
+:root{--bg:#080d18;--panel:#111a2b;--panel2:#172238;--line:#263550;--text:#edf4ff;--muted:#8fa1bd;--cyan:#49d8ee;--lime:#c7f36b;--red:#ff7185;--radius:20px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(900px 500px at 90% -10%,#12324b 0%,transparent 55%),var(--bg);color:var(--text);font:15px/1.5 Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}a{color:var(--cyan)}
+.wrap{max-width:1120px;margin:auto;padding:18px 16px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:10px;font-weight:850;font-size:20px;letter-spacing:-.5px}.logo{width:40px;height:40px;border-radius:14px;background:linear-gradient(135deg,var(--cyan),#8dffb2);display:grid;place-items:center;color:#07121b;font-weight:950}.pill{padding:8px 12px;border:1px solid var(--line);border-radius:999px;color:var(--muted);font-size:12px}
+.hero{padding:22px;border:1px solid #25445a;border-radius:26px;background:linear-gradient(120deg,#123147,#14233a 62%,#1b2c37);position:relative;overflow:hidden}.hero:after{content:"✦";position:absolute;right:22px;top:10px;font-size:90px;color:#bdfc7040}.eyebrow{color:var(--lime);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:1.5px}.hero h1{font-size:clamp(26px,5vw,42px);line-height:1.1;margin:8px 0}.hero p{color:#b5c7d9;margin:0;max-width:560px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 24px}.stat,.panel,.ad{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}.stat{padding:15px}.stat small{display:block;color:var(--muted);font-size:12px}.stat strong{display:block;font-size:24px;margin-top:4px}.section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 12px}.section-head h2{font-size:19px;margin:0}.muted{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.ad{padding:15px;min-width:0}.ad-top{display:flex;justify-content:space-between;gap:8px;align-items:start}.ad h3{margin:0 0 5px;font-size:16px}.reward{white-space:nowrap;color:var(--lime);font-weight:800;background:#b9ed5914;border:1px solid #b9ed5930;padding:5px 9px;border-radius:999px;font-size:12px}.ad p{color:var(--muted);font-size:13px;margin:7px 0 12px}.ad img{width:100%;height:130px;object-fit:cover;border-radius:13px;margin:10px 0}.btn{background:linear-gradient(135deg,var(--cyan),#9bf2bd);color:#06121c;font-weight:850;padding:11px 15px;border-radius:12px}.btn.secondary{background:#1b2a42;color:var(--text);border:1px solid var(--line)}.btn.danger{background:#3a1c2a;color:#ff9cac;border:1px solid #743044}.btn:disabled{opacity:.45;cursor:not-allowed}.full{width:100%}.nav{position:fixed;z-index:10;bottom:0;left:0;right:0;background:#0a1220ed;backdrop-filter:blur(16px);border-top:1px solid var(--line);display:flex;justify-content:center;padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:5px}.nav button{background:transparent;color:var(--muted);padding:8px 13px;border-radius:12px;font-size:12px}.nav button.active{background:#1b3145;color:var(--cyan)}.panel{padding:17px}.hidden{display:none!important}.auth{max-width:430px;margin:7vh auto}.auth .panel{padding:22px}.field{display:grid;gap:6px;margin:12px 0}.field label{font-size:12px;color:var(--muted)}input,select,textarea{width:100%;background:#0b1423;border:1px solid var(--line);border-radius:11px;color:var(--text);padding:11px 12px;outline:none}input:focus,select:focus,textarea:focus{border-color:var(--cyan)}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.notice{padding:11px 13px;border-radius:12px;background:#132b3b;border:1px solid #24506a;color:#bcecff;font-size:13px;margin:12px 0}.error{background:#351c29;border-color:#733247;color:#ffb1bd}.success{background:#173126;border-color:#2d684b;color:#baf5ce}.timer{font-size:30px;font-weight:900;color:var(--lime);text-align:center;margin:12px}.history-item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}.history-item:last-child{border:0}.tag{font-size:11px;border-radius:999px;padding:4px 8px;background:#20334c;color:#b9d2ef}.admin-form{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-form .wide{grid-column:1/-1}.empty{padding:28px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:16px}.small{font-size:12px}.footer{text-align:center;color:#657792;font-size:11px;margin-top:24px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.stats{gap:8px}.stat{padding:12px}.stat strong{font-size:20px}.admin-form{grid-template-columns:1fr}.admin-form .wide{grid-column:auto}.wrap{padding:14px 13px 100px}.nav button{padding:8px 10px}}
+</style>
+</head>
+<body>
+<div id="authView" class="wrap auth">
+  <div class="top"><div class="brand"><div class="logo">N</div> NOVA REWARDS</div><span class="pill">LIVE PLATFORM</span></div>
+  <div class="hero"><div class="eyebrow">Play • Watch • Earn</div><h1>Rewards start here.</h1><p>Sign in to view active ads, complete watch sessions and collect credits.</p></div>
+  <div class="panel" style="margin-top:14px">
+    <div class="row"><button class="btn full" id="showLogin">Sign in</button><button class="btn secondary full" id="showSignup">Create account</button></div>
+    <form id="authForm">
+      <div class="field"><label>Email</label><input id="email" type="email" autocomplete="email" required placeholder="you@example.com"></div>
+      <div class="field"><label>Password</label><input id="password" type="password" autocomplete="current-password" minlength="6" required placeholder="At least 6 characters"></div>
+      <div class="field hidden" id="nameField"><label>Full name</label><input id="fullName" autocomplete="name" placeholder="Your name"></div>
+      <button class="btn full" id="authSubmit" type="submit">Sign in</button>
+    </form>
+    <div id="authMessage" class="notice hidden"></div>
+    <p class="small muted">Use the same Supabase project connected to your Nova Rewards database.</p>
+  </div>
+</div>
+
+<div id="appView" class="wrap hidden">
+  <header class="top"><div class="brand"><div class="logo">N</div><span>NOVA REWARDS</span></div><div class="row" style="flex:0 1 auto"><span class="pill" id="userLabel">Member</span><button class="btn secondary" id="logoutBtn">Log out</button></div></header>
+  <main id="homePage">
+    <section class="hero"><div class="eyebrow">Your rewards hub</div><h1>Earn more, every day.</h1><p>Watch available advertisements for the required time and claim your credits.</p></section>
+    <div class="stats">
+      <div class="stat"><small>Available credits</small><strong id="balance">0</strong></div>
+      <div class="stat"><small>Total earned</small><strong id="earned">0</strong></div>
+      <div class="stat"><small>Account status</small><strong id="statusText" style="font-size:17px">—</strong></div>
+    </div>
+    <div class="section-head"><h2>Available advertisements</h2><button class="btn secondary" id="refreshAds">Refresh</button></div>
+    <div id="adsList" class="grid"><div class="empty">Loading advertisements…</div></div>
+  </main>
+  <main id="historyPage" class="hidden">
+    <div class="section-head"><h2>Ad watch history</h2><button class="btn secondary" id="refreshHistory">Refresh</button></div>
+    <div class="panel" id="adHistory"><div class="empty">Loading history…</div></div>
+    <div class="section-head"><h2>Transactions</h2></div>
+    <div class="panel" id="transactions"><div class="empty">Loading transactions…</div></div>
+  </main>
+  <main id="adminPage" class="hidden">
+    <div class="section-head"><h2>Admin · Ads manager</h2><span class="tag">ADMIN</span></div>
+    <div class="panel">
+      <form id="adForm">
+        <input type="hidden" id="editAdId">
+        <div class="admin-form">
+          <div class="field"><label>Ad title</label><input id="adTitle" required maxlength="120"></div>
+          <div class="field"><label>Placement</label><select id="adPlacement"><option value="home">Home</option><option value="tasks">Tasks</option><option value="banner">Banner</option><option value="all">All</option></select></div>
+          <div class="field"><label>Reward credits</label><input id="adReward" type="number" min="1" step="1" value="10" required></div>
+          <div class="field"><label>Watch duration (seconds)</label><input id="adDuration" type="number" min="1" max="3600" value="15" required></div>
+          <div class="field wide"><label>Description</label><textarea id="adDescription" rows="2"></textarea></div>
+          <div class="field wide"><label>Image URL (optional)</label><input id="adImage" type="url" placeholder="https://…"></div>
+          <div class="field wide"><label>Target URL (optional)</label><input id="adTarget" type="url" placeholder="https://…"></div>
+          <div class="field wide"><label>HTML creative (optional; scripts are sandboxed)</label><textarea id="adHtml" rows="3" placeholder="<div>Advertisement creative</div>"></textarea></div>
+        </div>
+        <div class="row"><button class="btn" type="submit" id="saveAdBtn">Save advertisement</button><button class="btn secondary" type="button" id="cancelEdit">Clear</button></div>
+      </form>
+      <div id="adminMessage" class="notice hidden"></div>
+    </div>
+    <div class="section-head"><h2>All advertisements</h2><button class="btn secondary" id="refreshAdmin">Refresh</button></div>
+    <div id="adminAds" class="panel"><div class="empty">Loading…</div></div>
+  </main>
+  <div class="footer">Nova Rewards · Rewards are subject to platform rules and verification.</div>
+</div>
+
+<div id="watchModal" class="hidden" style="position:fixed;inset:0;z-index:30;background:#020711df;display:grid;place-items:center;padding:18px">
+  <div class="panel" style="width:min(100%,480px);border-color:#31536c">
+    <div class="row"><h2 style="margin:0;flex:1" id="watchTitle">Advertisement</h2><button class="btn secondary" id="closeWatch">×</button></div>
+    <p class="muted small" id="watchDescription"></p>
+    <div id="creativeArea"></div>
+    <div class="timer" id="timerText">00:15</div>
+    <p class="muted small" style="text-align:center" id="timerHint">Keep this window open until the timer finishes.</p>
+    <button class="btn full" id="claimBtn" disabled>Reward locked</button>
+    <div id="watchMessage" class="notice hidden"></div>
+  </div>
+</div>
+<script>
+(() => {
+  // Supabase publishable/anon key is intended for browser use. Never put service_role here.
+  const SUPABASE_URL = 'https://fhcgeipocdhuwmwvlzth.supabase.co';
+  const SUPABASE_ANON_KEY = 'sb_publishable_kx_LM7XNx4lDzsZMqao4WA_QlxHgCf2';
+  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+  const $ = id => document.getElementById(id);
+  let currentUser = null, profile = null, authMode = 'login', currentWatch = null, timerInterval = null, secondsLeft = 0;
+  const fmt = n => Number(n || 0).toLocaleString();
+  const msg = (el, text, error=false) => { el.textContent=text; el.classList.remove('hidden','error','success'); el.classList.add(error?'error':'success'); };
+  const clearMsg = el => { el.classList.add('hidden'); el.textContent=''; };
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  function setPage(name) {
+    ['home','history','admin'].forEach(p => $(p+'Page').classList.toggle('hidden', p!==name));
+    document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===name));
+    if(name==='history') loadHistory();
+    if(name==='admin') loadAdminAds();
+  }
+  function addNav() {
+    if($('bottomNav')) return;
+    const nav=document.createElement('nav'); nav.id='bottomNav'; nav.className='nav';
+    nav.innerHTML='<button class="active" data-page="home">⌂ Home</button><button data-page="history">◷ History</button><button data-page="admin" id="adminNav" class="hidden">⚙ Admin</button>';
+    nav.addEventListener('click',e=>{const b=e.target.closest('button[data-page]');if(b)setPage(b.dataset.page)});
+    document.body.appendChild(nav);
+  }
+  async function ensureProfile(user, fullName='') {
+    let {data,error}=await sb.from('profiles').select('*').eq('id',user.id).maybeSingle();
+    if(error) throw error;
+    if(!data) {
+      const row={id:user.id,email:user.email||'',full_name:fullName||user.user_metadata?.full_name||'Nova Member',status:'active',role:'user',language:'en',credits:0,cash:0,total_earn:0,referral_earn:0};
+      const ins=await sb.from('profiles').insert(row).select().single();
+      if(ins.error) throw new Error('Profile setup failed: '+ins.error.message+' (Check your profiles INSERT RLS policy.)');
+      data=ins.data;
+    }
+    return data;
+  }
+  async function showApp(user) {
+    currentUser=user;
+    try {
+      profile=await ensureProfile(user);
+      $('authView').classList.add('hidden'); $('appView').classList.remove('hidden');
+      $('userLabel').textContent=profile.full_name||user.email||'Member';
+      $('balance').textContent=fmt(profile.credits); $('earned').textContent=fmt(profile.total_earn);
+      $('statusText').textContent=profile.status||'active';
+      const admin=profile.role==='admin' && profile.status==='active';
+      $('adminNav').classList.toggle('hidden',!admin);
+      addNav(); await loadAds();
+    } catch(e) { $('authView').classList.remove('hidden'); $('appView').classList.add('hidden'); msg($('authMessage'),e.message,true); }
+  }
+  async function refreshProfile() {
+    const {data,error}=await sb.from('profiles').select('*').eq('id',currentUser.id).single();
+    if(error) throw error; profile=data;
+    $('balance').textContent=fmt(profile.credits); $('earned').textContent=fmt(profile.total_earn);
+    $('statusText').textContent=profile.status||'active'; $('userLabel').textContent=profile.full_name||currentUser.email||'Member';
+  }
+  async function loadAds() {
+    $('adsList').innerHTML='<div class="empty">Loading advertisements…</div>';
+    const {data,error}=await sb.from('ads').select('id,title,description,image_url,target_url,html,reward,duration,placement,active,created_at').eq('active',true).order('created_at',{ascending:false});
+    if(error){$('adsList').innerHTML='<div class="notice error">Could not load ads: '+esc(error.message)+'</div>';return;}
+    if(!data?.length){$('adsList').innerHTML='<div class="empty">No active advertisements right now. Please check again later.</div>';return;}
+    $('adsList').innerHTML=data.map(ad=>`<article class="ad"><div class="ad-top"><div><h3>${esc(ad.title||'Sponsored ad')}</h3><span class="tag">${esc(ad.placement||'home')} · ${Number(ad.duration)||15}s</span></div><span class="reward">+${fmt(ad.reward)} credits</span></div>${ad.image_url?`<img src="${esc(ad.image_url)}" alt="Advertisement" loading="lazy" onerror="this.style.display='none'">`:''}<p>${esc(ad.description||'Watch this advertisement for the required time to earn credits.')}</p><button class="btn full" data-watch="${ad.id}">Watch advertisement</button></article>`).join('');
+    $('adsList').querySelectorAll('[data-watch]').forEach(b=>b.addEventListener('click',()=>startWatch(Number(b.dataset.watch),data.find(a=>a.id===Number(b.dataset.watch)))));
+  }
+  async function startWatch(id,ad) {
+    clearMsg($('watchMessage')); $('claimBtn').disabled=true; $('claimBtn').textContent='Reward locked';
+    $('watchTitle').textContent=ad.title||'Advertisement'; $('watchDescription').textContent=ad.description||'Please wait until the timer finishes.';
+    $('creativeArea').innerHTML='';
+    if(ad.image_url){const img=document.createElement('img');img.src=ad.image_url;img.alt='Advertisement';img.style='width:100%;max-height:190px;object-fit:contain;border-radius:12px';$('creativeArea').appendChild(img)}
+    if(ad.target_url){const a=document.createElement('a');a.href=ad.target_url;a.target='_blank';a.rel='noopener noreferrer';a.textContent='Open advertiser website ↗';a.style='display:block;margin:10px 0';$('creativeArea').appendChild(a)}
+    if(ad.html){const frame=document.createElement('iframe');frame.setAttribute('sandbox','');frame.style='width:100%;height:160px;border:1px solid var(--line);border-radius:12px;background:white';frame.srcdoc=ad.html;$('creativeArea').appendChild(frame)}
+    $('watchModal').classList.remove('hidden'); $('timerText').textContent='…';
+    const {data,error}=await sb.rpc('start_ad_watch',{p_ad_id:id});
+    if(error){msg($('watchMessage'),error.message,true);$('timerHint').textContent='Unable to start this watch session.';return}
+    const session=Array.isArray(data)?data[0]:data;
+    if(!session?.view_id){msg($('watchMessage'),'The server did not return a watch session.',true);return}
+    currentWatch={id:session.view_id,adId:id};
+    secondsLeft=Number(session.duration)||Number(ad.duration)||15;
+    $('timerText').textContent=clock(secondsLeft); $('timerHint').textContent='Keep this window open until the timer finishes.';
+    clearInterval(timerInterval);
+    timerInterval=setInterval(()=>{
+      secondsLeft=Math.max(0,secondsLeft-1); $('timerText').textContent=clock(secondsLeft);
+      if(secondsLeft<=0){clearInterval(timerInterval);$('claimBtn').disabled=false;$('claimBtn').textContent='Claim '+fmt(session.reward)+' credits';$('timerHint').textContent='Timer complete. Claim your reward.';}
+    },1000);
+  }
+  const clock=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+  async function claimReward() {
+    if(!currentWatch)return;
+    $('claimBtn').disabled=true; $('claimBtn').textContent='Verifying…'; clearMsg($('watchMessage'));
+    const {data,error}=await sb.rpc('claim_ad_reward',{p_view_id:currentWatch.id});
+    if(error){msg($('watchMessage'),error.message,true);$('claimBtn').disabled=false;$('claimBtn').textContent='Try claim again';return}
+    const result=Array.isArray(data)?data[0]:data;
+    msg($('watchMessage'),`Success! ${fmt(result?.earned)} credits added.`,false);
+    $('claimBtn').textContent='Reward claimed ✓'; currentWatch=null;
+    await refreshProfile(); await loadAds();
+  }
+  async function loadHistory() {
+    $('adHistory').innerHTML='<div class="empty">Loading…</div>';$('transactions').innerHTML='<div class="empty">Loading…</div>';
+    const [views,tx]=await Promise.all([
+      sb.from('ad_views').select('id,ad_id,reward,status,watched_at,claimed_at').eq('user_id',currentUser.id).order('watched_at',{ascending:false}).limit(50),
+      sb.from('transactions').select('id,type,method,amount,status,created_at').eq('user_id',currentUser.id).order('created_at',{ascending:false}).limit(50)
+    ]);
+    $('adHistory').innerHTML=views.error?`<div class="notice error">${esc(views.error.message)}</div>`:(!views.data?.length?'<div class="empty">No ad watch history yet.</div>':views.data.map(v=>`<div class="history-item"><div><b>Advertisement #${v.ad_id}</b><div class="small muted">${new Date(v.watched_at).toLocaleString()}</div></div><div style="text-align:right"><b>+${fmt(v.reward)}</b><div class="tag">${esc(v.status)}</div></div></div>`).join(''));
+    $('transactions').innerHTML=tx.error?`<div class="notice error">${esc(tx.error.message)}</div>`:(!tx.data?.length?'<div class="empty">No transactions yet.</div>':tx.data.map(t=>`<div class="history-item"><div><b>${esc(t.type||'Transaction')}</b><div class="small muted">${new Date(t.created_at).toLocaleString()}</div></div><div style="text-align:right"><b>${Number(t.amount)>=0?'+':''}${fmt(t.amount)}</b><div class="tag">${esc(t.status||'—')}</div></div></div>`).join(''));
+  }
+  async function loadAdminAds() {
+    $('adminAds').innerHTML='<div class="empty">Loading…</div>';
+    const {data,error}=await sb.from('ads').select('*').order('created_at',{ascending:false});
+    if(error){$('adminAds').innerHTML=`<div class="notice error">${esc(error.message)}</div>`;return}
+    $('adminAds').innerHTML=!data?.length?'<div class="empty">No advertisements created.</div>':data.map(a=>`<div class="history-item"><div style="min-width:0"><b>${esc(a.title||'Untitled ad')}</b><div class="small muted">#${a.id} · ${fmt(a.reward)} credits · ${a.duration}s</div><span class="tag">${a.active?'Active':'Inactive'}</span></div><div class="row" style="flex:0 0 auto"><button class="btn secondary" data-edit="${a.id}">Edit</button><button class="btn ${a.active?'danger':'secondary'}" data-toggle="${a.id}" data-active="${a.active}">${a.active?'Pause':'Activate'}</button></div></div>`).join('');
+    data.forEach(a=>{
+      const edit=$('adminAds').querySelector(`[data-edit="${a.id}"]`);
+      edit?.addEventListener('click',()=>{ $('editAdId').value=a.id;$('adTitle').value=a.title||'';$('adPlacement').value=a.placement||'home';$('adReward').value=a.reward||10;$('adDuration').value=a.duration||15;$('adDescription').value=a.description||'';$('adImage').value=a.image_url||'';$('adTarget').value=a.target_url||'';$('adHtml').value=a.html||'';window.scrollTo({top:0,behavior:'smooth'});});
+      const toggle=$('adminAds').querySelector(`[data-toggle="${a.id}"]`);
+      toggle?.addEventListener('click',async()=>{const {error}=await sb.from('ads').update({active:!a.active}).eq('id',a.id);if(error)msg($('adminMessage'),error.message,true);else{msg($('adminMessage'),'Advertisement status updated.');loadAdminAds();}});
+    });
+  }
+  $('authForm').addEventListener('submit',async e=>{
+    e.preventDefault();clearMsg($('authMessage'));$('authSubmit').disabled=true;
+    const email=$('email').value.trim(),password=$('password').value;
+    try{
+      if(authMode==='signup'){
+        const {data,error}=await sb.auth.signUp({email,password,options:{data:{full_name:$('fullName').value.trim()}}});
+        if(error)throw error;
+        if(data.session){await showApp(data.user)}else msg($('authMessage'),'Account created. Check your email to confirm, then sign in.',false);
+      }else{
+        const {data,error}=await sb.auth.signInWithPassword({email,password});if(error)throw error;await showApp(data.user);
+      }
+    }catch(err){msg($('authMessage'),err.message,true)}finally{$('authSubmit').disabled=false}
+  });
+  function setAuthMode(mode){authMode=mode;$('nameField').classList.toggle('hidden',mode!=='signup');$('authSubmit').textContent=mode==='signup'?'Create account':'Sign in';$('showLogin').classList.toggle('secondary',mode!=='login');$('showSignup').classList.toggle('secondary',mode!=='signup')}
+  $('showLogin').onclick=()=>setAuthMode('login');$('showSignup').onclick=()=>setAuthMode('signup');
+  $('logoutBtn').onclick=async()=>{await sb.auth.signOut();location.reload()};
+  $('refreshAds').onclick=loadAds;$('refreshHistory').onclick=loadHistory;$('refreshAdmin').onclick=loadAdminAds;
+  $('closeWatch').onclick=()=>{clearInterval(timerInterval);$('watchModal').classList.add('hidden')};
+  $('claimBtn').onclick=claimReward;
+  $('cancelEdit').onclick=()=>{$('adForm').reset();$('editAdId').value='';$('adReward').value=10;$('adDuration').value=15};
+  $('adForm').addEventListener('submit',async e=>{
+    e.preventDefault();clearMsg($('adminMessage'));
+    const id=$('editAdId').value;
+    const payload={title:$('adTitle').value.trim(),placement:$('adPlacement').value,html:$('adHtml').value||null,description:$('adDescription').value||null,image_url:$('adImage').value||null,target_url:$('adTarget').value||null,reward:Number($('adReward').value),duration:Number($('adDuration').value),active:true};
+    const q=id?sb.from('ads').update(payload).eq('id',Number(id)):sb.from('ads').insert(payload);
+    const {error}=await q;
+    if(error){msg($('adminMessage'),error.message,true);return}
+    msg($('adminMessage'),id?'Advertisement updated.':'Advertisement created.');
+    $('adForm').reset();$('editAdId').value='';$('adReward').value=10;$('adDuration').value=15;
+    await loadAdminAds();await loadAds();
+  });
+  sb.auth.getSession().then(({data})=>{if(data.session)showApp(data.session.user)});
+  sb.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_OUT'){currentUser=null}});
+})();
+</script>
+</body>
+</html>
